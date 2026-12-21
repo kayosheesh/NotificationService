@@ -1,9 +1,11 @@
-from app.routes.notifications import router as notifications_router
-
+from pathlib import Path
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
+from app.routes.notifications import router as notifications_router
 from app.database.mongodb import check_mongodb
 from app.services.rabbitmq_service import (
     connect_rabbitmq,
@@ -25,13 +27,15 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 app.include_router(notifications_router)
 
 @app.get("/")
 async def root():
-    return {
-        "message": "Notification Service is running"
-    }
+    return FileResponse(
+        Path(__file__).resolve().parent.parent / "static" / "index.html"
+    )
 
 
 @app.get("/health")

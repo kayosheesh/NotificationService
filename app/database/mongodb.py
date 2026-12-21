@@ -1,4 +1,3 @@
-
 import os
 
 from dotenv import load_dotenv
@@ -13,7 +12,10 @@ client = MongoClient(MONGODB_URL)
 
 database = client[MONGODB_DATABASE]
 
+# Коллекции MongoDB
 notifications_collection = database["notifications"]
+chats_collection = database["chats"]
+groups_collection = database["groups"]
 
 
 def check_mongodb():

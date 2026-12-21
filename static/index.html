@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotifyFlow — Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">➤</div>
+            <div class="logo-name">NotifyFlow</div>
+        </div>
+
+        <div class="nav-label">Рабочая область</div>
+
+        <a href="#dashboard" class="nav-item active">
+            ◈ Обзор
+        </a>
+
+        <a href="#recipients" class="nav-item">
+            ♙ Получатели
+        </a>
+
+        <a href="#new-message" class="nav-item">
+            ✉ Отправка
+        </a>
+
+        <a href="#groups" class="nav-item">
+            ▦ Группы
+        </a>
+
+        <a href="#history" class="nav-item">
+            ▤ История
+        </a>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            NotifyFlow работает
+        </div>
+
+    </aside>
+
+
+    <main class="main" id="dashboard">
+
+        <header class="header">
+            <div>
+                <h1>Панель управления</h1>
+                <p class="subtitle">
+                    Управление Telegram-уведомлениями
+                </p>
+            </div>
+
+            <div class="date-label">
+                NOTIFYFLOW / DASHBOARD
+            </div>
+        </header>
+
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span class="stat-icon">♙</span>
+                <div class="stat-label">Получатели</div>
+                <div class="stat-value" id="chatCount">—</div>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✉</span>
+                <div class="stat-label">Уведомления</div>
+                <div class="stat-value" id="notificationCount">—</div>
+            </div>
+
+        </section>
+
+
+        <!-- Recipients -->
+
+        <section class="panel" id="recipients">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Получатели</h2>
+                    <p class="panel-description">
+                        Пользователи, зарегистрированные через Telegram
+                    </p>
+                </div>
+
+                <button onclick="loadChats()">
+                    ↻ Обновить список
+                </button>
+            </div>
+
+            <p id="chatStatus" class="status-message">
+                Загрузка получателей...
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <input
+                                    type="checkbox"
+                                    id="selectAll"
+                                    title="Выбрать всех"
+                                    onchange="toggleAllChats(this.checked)"
+                                >
+                            </th>
+                            <th>Chat ID</th>
+                            <th>Имя</th>
+                            <th>Username</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="chatList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- New notification -->
+
+        <section class="panel" id="new-message">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Новое уведомление</h2>
+                    <p class="panel-description">
+                        Создайте сообщение для выбранных получателей
+                    </p>
+                </div>
+            </div>
+
+            <textarea
+                id="message"
+                placeholder="Введите текст уведомления..."
+            ></textarea>
+
+            <div class="send-footer">
+                <span class="hint" id="selectedCount">
+                    Выбрано получателей: 0
+                </span>
+
+                <button
+                    class="primary-btn"
+                    onclick="sendNotifications()"
+                >
+                    Отправить уведомление →
+                </button>
+            </div>
+
+            <p id="sendStatus" class="status-message"></p>
+
+        </section>
+
+
+        <!-- Groups -->
+
+        <section class="panel" id="groups">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Группы получателей</h2>
+                    <p class="panel-description">
+                        Объединяйте пользователей для массовой рассылки
+                    </p>
+                </div>
+
+                <button onclick="loadGroups()">
+                    ↻ Обновить группы
+                </button>
+            </div>
+
+            <div class="group-create">
+
+                <h3>Создать группу</h3>
+
+                <input
+                    type="text"
+                    id="groupName"
+                    placeholder="Название группы"
+                >
+
+                <textarea
+                    id="groupDescription"
+                    placeholder="Описание группы (необязательно)"
+                ></textarea>
+
+                <button
+                    class="primary-btn"
+                    onclick="createGroup()"
+                >
+                    + Создать группу
+                </button>
+
+                <p id="groupCreateStatus" class="status-message"></p>
+
+            </div>
+
+            <div class="groups-list">
+
+                <h3>Существующие группы</h3>
+
+                <p id="groupsStatus" class="status-message">
+                    Загрузка групп...
+                </p>
+
+                <div id="groupsList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- History -->
+
+        <section class="panel" id="history">
+
+            <div class="panel-header">
+                <div>
+                    <h2>История уведомлений</h2>
+                    <p class="panel-description">
+                        Последние 100 уведомлений
+                    </p>
+                </div>
+
+                <button onclick="loadHistory()">
+                    ↻ Обновить историю
+                </button>
+            </div>
+
+            <p id="historyStatus" class="status-message">
+                Загрузка истории...
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Получатель</th>
+                            <th>Сообщение</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

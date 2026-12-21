@@ -10,6 +10,8 @@ from app.services.rabbitmq_service import RABBITMQ_URL
 from worker.telegram_sender import send_telegram_message
 
 
+
+
 MAX_ATTEMPTS = 3
 RETRY_DELAY = 3
 

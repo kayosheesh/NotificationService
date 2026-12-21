@@ -28,3 +28,15 @@ class NotificationResponse(BaseModel):
     message: str
     status: NotificationStatus
     created_at: datetime
+
+class GroupCreate(BaseModel):
+    name: str = Field(
+        min_length=1,
+        max_length=100,
+        description="Название группы"
+    )
+    description: str = Field(
+        default="",
+        max_length=500,
+        description="Описание группы"
+    )
